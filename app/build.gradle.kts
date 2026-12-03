@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "io.github.gccammelli.liberpet"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "io.github.gccammelli.liberpet" + if (providers.gradleProperty("liberpet.testbed").isPresent) ".testbed" else ""

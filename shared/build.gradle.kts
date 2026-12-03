@@ -51,7 +51,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
         androidUnitTest.dependencies {
-            implementation("org.robolectric:robolectric:4.17")
+            implementation("org.robolectric:robolectric:4.18.1")
             implementation("androidx.compose.ui:ui-test-junit4:1.9.3")
             implementation("androidx.compose.ui:ui-test-manifest:1.9.3")
         }
@@ -60,7 +60,7 @@ kotlin {
 
 android {
     namespace = "io.github.gccammelli.liberpet.shared"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig { minSdk = 26 }
     testOptions.unitTests.isIncludeAndroidResources = true
     compileOptions {
