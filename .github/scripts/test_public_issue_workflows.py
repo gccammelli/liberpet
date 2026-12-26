@@ -73,6 +73,14 @@ fi
         self.assertIn('test -n "$ANSWER"', gate['run'])
         self.assertIn('exit 1', gate['run'])
 
+    def test_opencode_fallback_default_model(self):
+        action = yaml.safe_load((ROOT / '.github/actions/opencode-fallback/action.yml').read_text())
+        self.assertEqual(action['inputs']['model']['default'], 'opencode-go/subq-savant-1.4')
+        run = action['runs']['steps'][1]
+        self.assertEqual(run['env']['OC_MODEL'], '${{ inputs.model }}')
+        self.assertIn('opencode run -m "$2"', run['run'])
+        self.assertIn('_ "$work" "$OC_MODEL"', run['run'])
+
     def run_labels(self, event, labels):
         step = DRAIN['jobs']['labels']['steps'][0]
         with tempfile.TemporaryDirectory() as directory:
